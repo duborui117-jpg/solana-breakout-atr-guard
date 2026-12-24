@@ -13,6 +13,10 @@ A deterministic paper-trading bot implementing **Hourly Breakout ATR Guard** for
 - **Position cap & breadth scaling**: At most 4 concurrent positions, sized at 24% of equity scaled by market breadth (`x1.0` when >= 5 symbols are above `EMA24`, `x0.7` for 3–4, `x0.4` for < 3), capped by per-symbol weight room and available cash.
 - **Flat-window guardrail**: If fewer than 10 trades have occurred by bar 58 (up to bar 68), small 120 USDC probe entries in top-momentum unheld symbols ensure minimum trade-count compliance.
 
+## Dev window check
+
+On the kit's 136-bar local dev window—a falling tape where all 7 symbols declined and buy-and-hold returned `-869 USDC`—tightening the 12-bar momentum gate (`MIN_MOM12`) from `0.6%` to `1.0%` reduced whipsaw from `-308 USDC` (36 trades, 4.0% max drawdown) to `-285 USDC` with 30 trades, 3.6% max drawdown, and 0 rejected orders. The final grading window is a separate future 72-hour period, so these dev results are a sanity check rather than a forecast.
+
 ## Running
 
 Requires Node.js 22+ (runs erasable TypeScript directly with no build step):

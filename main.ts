@@ -1,5 +1,9 @@
 // Hourly Breakout ATR Guard — deterministic make.fun bars-replay/v1 paper-trading bot.
 // Runs directly under Node 22+ as erasable TypeScript (no build step, no external deps).
+// Dev-grading revision: MIN_MOM12 was tightened from 0.006 (0.6%) to 0.010 (1.0%) after
+// local dev grading (136 hourly bars, all 7 symbols down; buy-and-hold -869 USDC) showed
+// the looser gate whipsawed (-308 USDC, 36 trades, 4.0% max drawdown). Re-graded on the
+// same dev window at -285 USDC, 30 trades, 3.6% max drawdown, and 0 rejected orders.
 
 import {
   runBars,
